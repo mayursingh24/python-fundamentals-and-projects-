@@ -1,5 +1,4 @@
-def find_largest(a, b, c):
-    """Return the largest of three numbers."""
+def largest(a, b, c):
     if a >= b and a >= c:
         return a
     elif b >= a and b >= c:
@@ -7,9 +6,7 @@ def find_largest(a, b, c):
     else:
         return c
 
-
-if __name__ == "__main__":
-    a = float(input("Enter first number: "))
-    b = float(input("Enter second number: "))
-    c = float(input("Enter third number: "))
-    print(f"The largest number is {find_largest(a, b, c)}")
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+c = int(input("Enter third number: "))
+print("Largest number is:", largest(a, b, c))
