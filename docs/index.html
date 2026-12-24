@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Fundamentals &amp; Mini Projects — Interactive Lab</title>
+  <meta name="description" content="Try all 17 Python scripts from python-fundamentals-and-projects- directly in your browser with matching logic and source links." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --border: #dfe3ea;
+      --ink: #1e293b;
+      --muted: #5b6779;
+      --py-blue: #2b5b84;
+      --py-blue-hover: #214a6d;
+      --py-gold: #d9a441;
+      --code-bg: #1c2430;
+      --code-ink: #e5ecf4;
+      --radius-lg: 14px;
+      --radius-sm: 8px;
+      --font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--py-blue);
+      color: var(--py-gold);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-link {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-link:hover {
+      border-color: var(--py-blue);
+    }
+
+    .btn-link.primary {
+      background: var(--py-blue);
+      border-color: var(--py-blue);
+      color: #ffffff;
+    }
+
+    .btn-link.primary:hover {
+      background: var(--py-blue-hover);
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: 2px solid rgba(43, 91, 132, 0.25);
+      border-color: var(--py-blue);
+    }
+
+    .group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 6px 6px;
+    }
+
+    .script-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .script-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .script-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .script-btn.active {
+      background: #eaf1f8;
+      border-color: #b7cde2;
+      color: var(--py-blue);
+      font-weight: 600;
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .card-head p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .file-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--py-blue);
+      background: #eaf1f8;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .file-pill:hover {
+      background: #dbe8f5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .field input:focus, .field select:focus {
+      outline: 2px solid rgba(43, 91, 132, 0.25);
+      border-color: var(--py-blue);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .run-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background: var(--py-blue);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .run-btn:hover {
+      background: var(--py-blue-hover);
+    }
+
+    .run-btn.secondary {
+      background: #edf1f6;
+      color: var(--ink);
+    }
+
+    .run-btn.secondary:hover {
+      background: #e1e7ef;
+    }
+
+    .output-box {
+      margin-top: 16px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      min-height: 76px;
+      border: 1px solid #324055;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .code-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    pre.source {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      padding: 16px 24px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="badge-mark" aria-hidden="true">py</div>
+        <div>
+          <h1>Python Fundamentals &amp; Mini Projects</h1>
+          <p>Interactive browser lab for all 17 scripts (mirrors the Python source files directly)</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn-link primary" href="https://github.com/mayursingh24/python-fundamentals-and-projects-" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn-link" href="https://mayursingh.xyz/" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Python scripts">
+      <input id="searchBox" class="search-input" type="search" placeholder="Filter 17 scripts..." aria-label="Filter scripts" />
+      <div id="scriptNav"></div>
+    </aside>
+
+    <main class="workspace">
+      <section class="card" aria-live="polite">
+        <div class="card-head">
+          <div>
+            <h2 id="scriptTitle">Loading...</h2>
+            <p id="scriptDesc"></p>
+          </div>
+          <a id="sourceLink" class="file-pill" href="#" target="_blank" rel="noopener">View .py</a>
+        </div>
+
+        <form id="runnerForm">
+          <div id="inputsContainer" class="form-grid"></div>
+          <div class="actions-row" id="actionsRow">
+            <button class="run-btn" type="submit">Run script</button>
+          </div>
+        </form>
+
+        <div class="output-box" id="outputBox">Output will appear here.</div>
+      </section>
+
+      <section class="card">
+        <div class="code-head">
+          <h3>Python source preview</h3>
+          <span style="font-size:0.8rem;color:var(--muted);">Browser simulation matches this logic</span>
+        </div>
+        <pre class="source" id="sourceCode"></pre>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Built by <a href="https://mayursingh.xyz/" target="_blank" rel="noopener">Mayur Singh</a> — 17 beginner-to-intermediate Python programs.</span>
+    <span><a href="https://github.com/mayursingh24/python-fundamentals-and-projects-/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span>
+  </footer>
+
+  <script>
+    const REPO = 'https://github.com/mayursingh24/python-fundamentals-and-projects-/blob/main/';
+
+    const scripts = [
+      {
+        id: 'prime',
+        file: 'prime.py',
+        group: 'Numbers & Math',
+        title: 'Prime Number Checker',
+        desc: 'Checks primality using trial division up to sqrt(n).',
+        inputs: [{ name: 'n', label: 'Enter a number', type: 'number', value: '29' }],
+        code: `def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True`,
+        run: (v) => {
+          const n = Math.trunc(Number(v.n));
+          if (Number.isNaN(n)) return 'Please enter a valid integer.';
+          let prime = n > 1;
+          for (let i = 2; i <= Math.floor(Math.sqrt(n)); i++) {
+            if (n % i === 0) { prime = false; break; }
+          }
+          return prime ? `${n} is a prime number` : `${n} is not a prime number`;
+        }
+      },
+      {
+        id: 'factorial',
+        file: 'factorial.py',
+        group: 'Numbers & Math',
+        title: 'Factorial (Recursive)',
+        desc: 'Calculates n! recursively for non-negative integers.',
+        inputs: [{ name: 'n', label: 'Enter a non-negative integer', type: 'number', value: '6' }],
+        code: `def factorial(n):\n    if n < 0:\n        raise ValueError("Factorial is not defined for negative numbers.")\n    elif n == 0 or n == 1:\n        return 1\n    else:\n        return n * factorial(n - 1)`,
+        run: (v) => {
+          const n = Math.trunc(Number(v.n));
+          if (n < 0) return 'ValueError: Factorial is not defined for negative numbers.';
+          if (n > 20) return 'Try n <= 20 in the browser to avoid integer precision overflow.';
+          let res = 1;
+          for (let i = 2; i <= n; i++) res *= i;
+          return `The factorial of ${n} is ${res}`;
+        }
+      },
+      {
+        id: 'fibonacci',
+        file: 'Fibonacci series.py',
+        group: 'Numbers & Math',
+        title: 'Fibonacci Number',
+        desc: 'Finds the nth Fibonacci value (0-indexed).',
+        inputs: [{ name: 'n', label: 'Enter a non-negative integer', type: 'number', value: '10' }],
+        code: `def fibonacci(n):\n    if n < 0:\n        raise ValueError("Fibonacci is not defined for negative numbers.")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)`,
+        run: (v) => {
+          const n = Math.trunc(Number(v.n));
+          if (n < 0) return 'ValueError: Fibonacci is not defined for negative numbers.';
+          if (n > 40) return 'Try n <= 40 in the browser so the page stays snappy.';
+          let a = 0, b = 1;
+          for (let i = 0; i < n; i++) [a, b] = [b, a + b];
+          return `The ${n}th Fibonacci number is ${a}`;
+        }
+      },
+      {
+        id: 'armstrong',
+        file: 'armstrong.py',
+        group: 'Numbers & Math',
+        title: 'Armstrong Number',
+        desc: 'Checks whether sum of digits raised to digit count equals n.',
+        inputs: [{ name: 'n', label: 'Enter a number', type: 'number', value: '153' }],
+        code: `def is_armstrong(n):\n    digits = str(n)\n    power = len(digits)\n    total = 0\n    for d in digits:\n        total += int(d) ** power\n    return total == n`,
+        run: (v) => {
+          const n = Math.trunc(Number(v.n));
+          if (n < 0 || Number.isNaN(n)) return 'Enter a non-negative integer.';
+          const digits = String(n);
+          const power = digits.length;
+          let total = 0;
+          for (const d of digits) total += Math.pow(Number(d), power);
+          return total === n ? `${n} is an Armstrong number` : `${n} is not an Armstrong number`;
+        }
+      },
+      {
+        id: 'even_odd',
+        file: 'even_odd.py',
+        group: 'Numbers & Math',
+        title: 'Even / Odd & Digit Sum',
+        desc: 'Reports parity and adds every digit in the integer.',
+        inputs: [{ name: 'n', label: 'Enter a number', type: 'number', value: '4827' }],
+        code: `def even_odd(n):\n    return "Even" if n % 2 == 0 else "Odd"\n\ndef sum_of_digits(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total`,
+        run: (v) => {
+          const n = Math.trunc(Number(v.n));
+          const parity = n % 2 === 0 ? 'Even' : 'Odd';
+          let tmp = Math.abs(n), total = 0;
+          while (tmp > 0) { total += tmp % 10; tmp = Math.floor(tmp / 10); }
+          return `${n} is ${parity}\nSum of digits: ${total}`;
+        }
+      },
+      {
+        id: 'gcd_lcm',
+        file: 'gcd_lcm.py',
+        group: 'Numbers & Math',
+        title: 'GCD & LCM',
+        desc: 'Computes Greatest Common Divisor (Euclidean) and Least Common Multiple.',
+        inputs: [
+          { name: 'a', label: 'First number', type: 'number', value: '24' },
+          { name: 'b', label: 'Second number', type: 'number', value: '36' }
+        ],
+        code: `def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\ndef lcm(a, b):\n    return (a * b) // gcd(a, b)`,
+        run: (v) => {
+          let a = Math.abs(Math.trunc(Number(v.a)));
+          let b = Math.abs(Math.trunc(Number(v.b)));
+          if (a === 0 && b === 0) return 'GCD and LCM are undefined when both numbers are 0.';
+          let x = a, y = b;
+          while (y !== 0) [x, y] = [y, x % y];
+          const lcmVal = (a * b) / x;
+          return `GCD: ${x}\nLCM: ${lcmVal}`;
+        }
+      },
+      {
+        id: 'reverse_number',
+        file: 'reverse_number.py',
+        group: 'Numbers & Math',
+        title: 'Reverse Number',
+        desc: 'Reverses the digits of a positive integer arithmetically.',
+        inputs: [{ name: 'n', label: 'Enter a number', type: 'number', value: '12345' }],
+        code: `def reverse_number(n):\n    rev = 0\n    while n > 0:\n        rev = rev * 10 + (n % 10)\n        n //= 10\n    return rev`,
+        run: (v) => {
+          let n = Math.trunc(Number(v.n));
+          if (n < 0) return 'Enter a non-negative integer.';
+          let rev = 0;
+          while (n > 0) { rev = rev * 10 + (n % 10); n = Math.floor(n / 10); }
+          return `Reversed: ${rev}`;
+        }
+      },
+      {
+        id: 'largest_of_three',
+        file: 'largest_of_three.py',
+        group: 'Numbers & Math',
+        title: 'Largest of Three',
+        desc: 'Compares three integers using conditional branches.',
+        inputs: [
+          { name: 'a', label: 'First number', type: 'number', value: '14' },
+          { name: 'b', label: 'Second number', type: 'number', value: '42' },
+          { name: 'c', label: 'Third number', type: 'number', value: '27' }
+        ],
+        code: `def largest(a, b, c):\n    if a >= b and a >= c:\n        return a\n    elif b >= a and b >= c:\n        return b\n    else:\n        return c`,
+        run: (v) => {
+          const a = Math.trunc(Number(v.a)), b = Math.trunc(Number(v.b)), c = Math.trunc(Number(v.c));
+          const max = a >= b && a >= c ? a : (b >= a && b >= c ? b : c);
+          return `Largest number is: ${max}`;
+        }
+      },
+      {
+        id: 'leap_year',
+        file: 'leap_year.py',
+        group: 'Numbers & Math',
+        title: 'Leap Year Checker',
+        desc: 'Applies Gregorian 4 / 100 / 400 divisibility rules.',
+        inputs: [{ name: 'year', label: 'Enter a year', type: 'number', value: '2026' }],
+        code: `def is_leap_year(year):\n    if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):\n        return True\n    else:\n        return False`,
+        run: (v) => {
+          const y = Math.trunc(Number(v.year));
+          const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+          return leap ? `${y} is a leap year` : `${y} is not a leap year`;
+        }
+      },
+      {
+        id: 'table',
+        file: 'table.py',
+        group: 'Numbers & Math',
+        title: 'Multiplication Table',
+        desc: 'Prints the 1 to 10 multiplication table for any integer.',
+        inputs: [{ name: 'n', label: 'Enter a number', type: 'number', value: '7' }],
+        code: `def table(n):\n    for i in range(1, 11):\n        print(f"{n} x {i} = {n * i}")`,
+        run: (v) => {
+          const n = Math.trunc(Number(v.n));
+          return Array.from({ length: 10 }, (_, i) => `${n} x ${i + 1} = ${n * (i + 1)}`).join('\n');
+        }
+      },
+      {
+        id: 'list_stats',
+        file: 'list_stats.py',
+        group: 'Numbers & Math',
+        title: 'List Statistics',
+        desc: 'Finds min, max, sum, and average of a comma-separated list.',
+        inputs: [{ name: 'nums', label: 'Numbers (comma-separated)', type: 'text', value: '10, 25, 5, 40, 15' }],
+        code: `def list_stats(nums):\n    total = sum(nums)\n    avg = total / len(nums)\n    return min(nums), max(nums), total, avg`,
+        run: (v) => {
+          const nums = v.nums.split(',').map((s) => Number(s.trim())).filter((n) => !Number.isNaN(n));
+          if (nums.length === 0) return 'Enter at least one valid number.';
+          const total = nums.reduce((a, b) => a + b, 0);
+          return `List: [${nums.join(', ')}]\nMin: ${Math.min(...nums)}\nMax: ${Math.max(...nums)}\nSum: ${total}\nAverage: ${total / nums.length}`;
+        }
+      },
+      {
+        id: 'anagram',
+        file: 'anagram.py',
+        group: 'Strings',
+        title: 'Anagram Checker',
+        desc: 'Compares sorted lowercase characters of two words.',
+        inputs: [
+          { name: 'w1', label: 'First word', type: 'text', value: 'Listen' },
+          { name: 'w2', label: 'Second word', type: 'text', value: 'Silent' }
+        ],
+        code: `def is_anagram(w1, w2):\n    return sorted(w1.lower()) == sorted(w2.lower())`,
+        run: (v) => {
+          const a = v.w1.toLowerCase().split('').sort().join('');
+          const b = v.w2.toLowerCase().split('').sort().join('');
+          return a === b ? 'They are anagrams' : 'They are not anagrams';
+        }
+      },
+      {
+        id: 'palindrome',
+        file: 'palindrome.py',
+        group: 'Strings',
+        title: 'Palindrome Checker',
+        desc: 'Checks if a word or number reads the same backwards.',
+        inputs: [{ name: 'text', label: 'Enter a word or number', type: 'text', value: 'Madam' }],
+        code: `def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]`,
+        run: (v) => {
+          const low = v.text.toLowerCase();
+          const ok = low === low.split('').reverse().join('');
+          return ok ? `${v.text} is a palindrome` : `${v.text} is not a palindrome`;
+        }
+      },
+      {
+        id: 'vowel_count',
+        file: 'vowel_count.py',
+        group: 'Strings',
+        title: 'Vowel & Consonant Counter',
+        desc: 'Counts alphabetic vowels and consonants in any string.',
+        inputs: [{ name: 'text', label: 'Enter a string', type: 'text', value: 'Python Programming' }],
+        code: `def count_vowels(text):\n    vowels = "aeiouAEIOU"\n    v = c = 0\n    for ch in text:\n        if ch.isalpha():\n            if ch in vowels: v += 1\n            else: c += 1\n    return v, c`,
+        run: (v) => {
+          let vowels = 0, consonants = 0;
+          for (const ch of v.text) {
+            if (/[a-zA-Z]/.test(ch)) {
+              if ('aeiouAEIOU'.includes(ch)) vowels++;
+              else consonants++;
+            }
+          }
+          return `Vowels: ${vowels}\nConsonants: ${consonants}`;
+        }
+      },
+      {
+        id: 'calc_fn',
+        file: 'calc function.py',
+        group: 'Mini Projects',
+        title: 'Calculator Function',
+        desc: 'Runs +, -, *, or / with division-by-zero validation.',
+        inputs: [
+          { name: 'a', label: 'a', type: 'number', value: '10' },
+          { name: 'op', label: 'Operator', type: 'select', options: ['+', '-', '*', '/'], value: '+' },
+          { name: 'b', label: 'b', type: 'number', value: '5' }
+        ],
+        code: `def calc(a, b, operator):\n    if operator == '+': return a + b\n    elif operator == '-': return a - b\n    elif operator == '*': return a * b\n    elif operator == '/':\n        return a / b if b != 0 else "Error: Division by zero"\n    else: return "Error: Invalid operator"`,
+        run: (v) => {
+          const a = Number(v.a), b = Number(v.b);
+          if (v.op === '+') return String(a + b);
+          if (v.op === '-') return String(a - b);
+          if (v.op === '*') return String(a * b);
+          if (v.op === '/') return b !== 0 ? String(a / b) : 'Error: Division by zero';
+          return 'Error: Invalid operator';
+        }
+      },
+      {
+        id: 'temp_converter',
+        file: 'temp_converter.py',
+        group: 'Mini Projects',
+        title: 'Temperature Converter',
+        desc: 'Converts between Celsius and Fahrenheit.',
+        inputs: [
+          { name: 'choice', label: 'Convert to', type: 'select', options: ['F', 'C'], value: 'F' },
+          { name: 'temp', label: 'Enter temperature', type: 'number', value: '37' }
+        ],
+        code: `def c_to_f(c):\n    return (c * 9 / 5) + 32\n\ndef f_to_c(f):\n    return (f - 32) * 5 / 9`,
+        run: (v) => {
+          const t = Number(v.temp);
+          if (v.choice === 'F') return `Temperature in Fahrenheit: ${(t * 9 / 5) + 32}`;
+          return `Temperature in Celsius: ${(t - 32) * 5 / 9}`;
+        }
+      },
+      {
+        id: 'guess_number',
+        file: 'guess_number.py',
+        group: 'Mini Projects',
+        title: 'Guess the Number (1–20)',
+        desc: 'Interactive guessing game tracking attempts until you hit the secret number.',
+        inputs: [{ name: 'guess', label: 'Guess a number (1-20)', type: 'number', value: '10' }],
+        code: `import random\n\nsecret = random.randint(1, 20)\ntries = 0\nwhile True:\n    guess = int(input("Guess a number (1-20): "))\n    tries += 1\n    if guess < secret: print("Too low!")\n    elif guess > secret: print("Too high!")\n    else:\n        print(f"You got it in {tries} tries!")\n        break`,
+        run: null
+      }
+    ];
+
+    let secret = Math.floor(Math.random() * 20) + 1;
+    let tries = 0;
+    let activeScript = scripts[0];
+
+    const scriptNav = document.getElementById('scriptNav');
+    const searchBox = document.getElementById('searchBox');
+    const scriptTitle = document.getElementById('scriptTitle');
+    const scriptDesc = document.getElementById('scriptDesc');
+    const sourceLink = document.getElementById('sourceLink');
+    const inputsContainer = document.getElementById('inputsContainer');
+    const actionsRow = document.getElementById('actionsRow');
+    const runnerForm = document.getElementById('runnerForm');
+    const outputBox = document.getElementById('outputBox');
+    const sourceCode = document.getElementById('sourceCode');
+
+    function renderNav(filterText) {
+      const q = (filterText || '').trim().toLowerCase();
+      const groups = ['Numbers & Math', 'Strings', 'Mini Projects'];
+      scriptNav.innerHTML = '';
+
+      groups.forEach((group) => {
+        const items = scripts.filter((s) => (
+          s.group === group &&
+          (!q || s.file.toLowerCase().includes(q) || s.title.toLowerCase().includes(q))
+        ));
+        if (!items.length) return;
+        const h = document.createElement('div');
+        h.className = 'group-title';
+        h.textContent = group;
+        scriptNav.appendChild(h);
+
+        const list = document.createElement('div');
+        list.className = 'script-list';
+        items.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'script-btn' + (s.id === activeScript.id ? ' active' : '');
+          btn.textContent = s.file;
+          btn.addEventListener('click', () => selectScript(s));
+          list.appendChild(btn);
+        });
+        scriptNav.appendChild(list);
+      });
+    }
+
+    function executeActive() {
+      const values = {};
+      activeScript.inputs.forEach((inp) => {
+        const el = document.getElementById('inp_' + inp.name);
+        values[inp.name] = el ? el.value : inp.value;
+      });
+
+      if (activeScript.id === 'guess_number') {
+        const g = Math.trunc(Number(values.guess));
+        if (Number.isNaN(g) || g < 1 || g > 20) {
+          outputBox.textContent = 'Enter a whole number between 1 and 20.';
+          return;
+        }
+        tries += 1;
+        if (g < secret) {
+          outputBox.textContent = `Guess #${tries}: ${g} -> Too low!`;
+        } else if (g > secret) {
+          outputBox.textContent = `Guess #${tries}: ${g} -> Too high!`;
+        } else {
+          outputBox.textContent = `You got it in ${tries} tries! (Secret was ${secret}. Press "New game" to play again.)`;
+        }
+        return;
+      }
+
+      outputBox.textContent = activeScript.run(values);
+    }
+
+    function selectScript(s) {
+      activeScript = s;
+      scriptTitle.textContent = s.title;
+      scriptDesc.textContent = s.desc;
+      sourceLink.href = REPO + encodeURIComponent(s.file);
+      sourceLink.textContent = 'View ' + s.file;
+      sourceCode.textContent = s.code;
+
+      inputsContainer.innerHTML = s.inputs.map((inp) => {
+        if (inp.type === 'select') {
+          const opts = inp.options.map((o) => `<option value="${o}"${o === inp.value ? ' selected' : ''}>${o}</option>`).join('');
+          return `<div class="field"><label for="inp_${inp.name}">${inp.label}</label><select id="inp_${inp.name}">${opts}</select></div>`;
+        }
+        const stepAttr = inp.type === 'number' ? ' step="any"' : '';
+        return `<div class="field"><label for="inp_${inp.name}">${inp.label}</label><input id="inp_${inp.name}" type="${inp.type}" value="${inp.value}"${stepAttr} /></div>`;
+      }).join('');
+
+      actionsRow.innerHTML = '<button class="run-btn" type="submit">Run script</button>';
+      if (s.id === 'guess_number') {
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'run-btn secondary';
+        resetBtn.textContent = 'New game';
+        resetBtn.addEventListener('click', () => {
+          secret = Math.floor(Math.random() * 20) + 1;
+          tries = 0;
+          outputBox.textContent = 'New secret number picked (1-20). Make your first guess!';
+        });
+        actionsRow.appendChild(resetBtn);
+        outputBox.textContent = 'Secret number ready (1-20). Enter a guess and click Run script.';
+      } else {
+        executeActive();
+      }
+
+      renderNav(searchBox.value);
+    }
+
+    runnerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      executeActive();
+    });
+
+    searchBox.addEventListener('input', (e) => renderNav(e.target.value));
+
+    selectScript(scripts[0]);
+  </script>
+</body>
+</html>
